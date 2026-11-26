@@ -12,8 +12,14 @@ Hackathon prototype: one Next.js app with six stakeholder views (PMO, Technical 
 ## Supabase (Person 1)
 Run `database/schema.sql` then `database/seed.sql` in the Supabase SQL Editor and put the URL and anon key in `.env.local`.
 
-## TODO before handover
-- Architecture summary
-- What is real vs simulated
-- Limitations and next improvement
-- Link to docs/AGENT_SPEC.md
+
+| Layer | Technology |
+| --- | --- |
+| **Frontend** | Next.js |
+| **Styling** | Bootstrap 5 or Tailwind CSS |
+| **Database** | Supabase PostgreSQL |
+| **Backend** | Next.js API routes |
+| **AI** | Groq |
+| **Hosting** | Vercel |
+| **Collaboration** | GitHub |
+
