@@ -12,7 +12,7 @@ insert into onboarding_cases (id, employee_id, start_date, movement_type, projec
 ('ONB-003',3,'2026-09-28','New Hire',null,'Tomas Reed','On Track','2026-09-30'),
 ('ONB-004',4,'2026-10-01','Reallocation',(select id from projects where name='Helios'),null,'KT Started','2026-10-11'),
 ('ONB-005',5,'2026-09-21','New Hire',(select id from projects where name='Orion'),'Luca Gray','Ready with Support','2026-10-13'),
-('ONB-006',6,'2026-10-12','New Hire',(select id from projects where name='Atlas'),'Maya Ford','PreOnboarding','2026-10-12'),
+('ONB-006',6,'2026-10-12','New Hire',(select id from projects where name='Atlas'),'Maya Ford','Pre-Onboarding','2026-10-12'),
 ('ONB-007',7,'2026-09-15','Reallocation',(select id from projects where name='Nova'),'Rita Cole','On Track','2026-09-20'),
 ('ONB-008',8,'2026-10-03','New Hire',(select id from projects where name='Pulse'),'Mark Hale','Blocked','2026-10-14'),
 ('ONB-009',9,'2026-10-06','Reallocation',null,'Nina Cross','KT Started','2026-10-09'),

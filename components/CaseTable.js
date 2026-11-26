@@ -15,15 +15,15 @@ export default function CaseTable({ cases = [] }) {
         </thead>
         <tbody>
           {cases.map((c) => (
-            <tr key={c.id} className="border-t">
-              <td className="px-3 py-2">{c.id}</td>
+            <tr key={c.case_id} className="border-t">
+              <td className="px-3 py-2">{c.case_id}</td>
               <td className="px-3 py-2">{c.employee}</td>
-              <td className="px-3 py-2">{c.start_date}</td>
+              <td className="px-3 py-2">{c.start_date || "Missing"}</td>
               <td className="px-3 py-2">{c.movement}</td>
-              <td className="px-3 py-2">{c.project || <em className="text-red-500">missing</em>}</td>
-              <td className="px-3 py-2">{c.manager || <em className="text-red-500">missing</em>}</td>
+              <td className="px-3 py-2">{c.project || <em className="text-red-500">Missing</em>}</td>
+              <td className="px-3 py-2">{c.project_manager || <em className="text-red-500">Missing</em>}</td>
               <td className="px-3 py-2"><StatusBadge status={c.status} /></td>
-              <td className="px-3 py-2">{c.last_update}</td>
+              <td className="px-3 py-2">{c.last_update || "Missing"}</td>
             </tr>
           ))}
         </tbody>

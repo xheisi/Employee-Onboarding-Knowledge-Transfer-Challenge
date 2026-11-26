@@ -6,17 +6,22 @@
 // Rules for the model (keep in sync with docs/AGENT_SPEC.md): cite case IDs, say what is
 // unknown, never invent data, always suggest a human check.
 import { NextResponse } from "next/server";
-import { getCases } from "@/lib/queries";
+import { cookies } from "next/headers";
+import { getSessionFromCookies } from "@/lib/auth/session";
+import { getAuthorizedCases } from "@/lib/auth/authorization";
 
 const MOCK = "Mock answer: ONB-008 is Blocked and ONB-002 still waits for Orion Portal and Helix Service Desk. Please verify with the PMO.";
 
 export async function POST(req) {
+  const session = await getSessionFromCookies(cookies());
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   const { question = "", context = "pmo" } = await req.json().catch(() => ({}));
   const key = process.env.GROQ_API_KEY;
-  if (!key) return NextResponse.json({ answer: MOCK, source: "mock" });
+  const authorizedCases = await getAuthorizedCases(session);
+  if (!key) return NextResponse.json({ answer: "Authorized mock summary: verify missing information and assigned next actions with the case owner.", source: "mock" });
 
   try {
-    const cases = await getCases();
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
@@ -24,15 +29,16 @@ export async function POST(req) {
         model: "llama-3.3-70b-versatile",
         temperature: 0.2,
         messages: [
-          { role: "system", content: "You are an onboarding analyst. Use ONLY the provided data. Cite case IDs. State what is missing or conflicting. Do not invent facts. End with one recommended human check." },
-          { role: "user", content: `View: ${context}\nData: ${JSON.stringify(cases)}\nQuestion: ${question}` },
+          { role: "system", content: "You are an onboarding analyst. Use ONLY the provided authorized data. Cite case IDs. State what is missing or conflicting. Never invent facts. End with one recommended human check." },
+          { role: "user", content: `View: ${context}\nData: ${JSON.stringify(authorizedCases)}\nQuestion: ${question}` },
         ],
       }),
     });
     if (!res.ok) throw new Error(`Groq ${res.status}`);
     const data = await res.json();
     return NextResponse.json({ answer: data.choices[0].message.content, source: "groq" });
-  } catch (e) {
-    return NextResponse.json({ answer: MOCK, source: "mock" });
+  } catch (error) {
+    console.error("Groq request failed:", error instanceof Error ? error.message : "Unknown error");
+    return NextResponse.json({ answer: "Authorized mock summary: verify missing information and assigned next actions with the case owner.", source: "mock" });
   }
 }

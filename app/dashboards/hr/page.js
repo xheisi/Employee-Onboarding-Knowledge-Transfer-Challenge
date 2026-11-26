@@ -8,7 +8,7 @@ import CaseTable from "@/components/CaseTable";
 
 export default async function HrDashboard() {
   const cases = await getCases();
-  const missing = cases.filter((c) => !c.project || !c.manager);
+  const missing = cases.filter((c) => !c.project || !c.project_manager);
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">HR</h1>
